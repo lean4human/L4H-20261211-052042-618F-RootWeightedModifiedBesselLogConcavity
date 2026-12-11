@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial term has index zero and factorial one. The gamma argument is at least one, including at order zero, so the series stays away from the gamma poles.",
+      "clause": "bessel-series",
+      "conclusion": "The infinite sum in the Lean definition gives the first-kind modified Bessel function used in the strict log-concavity question on printed page twelve.",
+      "definitions": "The summand raises half the argument to twice the index plus the order. Its denominator is the factorial of the index times Euler’s gamma function at the index plus the order plus one.",
+      "dependencies": "The Lean fragment uses Mathlib’s real power and gamma functions, natural factorial and infinite sum. The ratio test and positivity justify the series on the domain of use.",
+      "hypotheses": "The proposition uses the series at nonnegative orders and positive arguments. These conditions give a positive real power base and positive gamma arguments throughout the sum.",
+      "nonvacuity": "At a fixed positive argument the ratio of successive summands tends to zero, giving convergence. Every summand is positive, and the initial term already has positive value.",
+      "quantifiers": "Each Bessel value takes a real order and argument. The series index ranges over all natural numbers starting at zero.",
+      "scope_and_credit": "Section Two on printed page two gives the series and its positivity and cites Watson, page seventy-seven, for the series. The three paper authors pose the application in Question One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero remains in the domain. The half-line excludes argument zero, and both the endpoints and their convex combination are positive.",
+      "clause": "square-root-weight-and-positive-logarithm",
+      "conclusion": "Strict log-concavity of the weighted positive function is expressed as strict concavity of the logarithm of the product.",
+      "definitions": "The radical covers the argument alone. Its value multiplies the first-kind modified Bessel function, and the natural logarithm applies to that entire product.",
+      "dependencies": "Mathlib supplies the real square root and logarithm. The source series and positivity on printed page two justify the use of the ordinary real logarithm for the product.",
+      "hypotheses": "The strict endpoint and weight bounds put all three arguments on the positive half-line. The nonnegative order makes the Bessel factor positive at all three arguments.",
+      "nonvacuity": "At order zero and argument one, the square root is positive and the first term of the Bessel series is one. The logarithm has a positive argument at this included point.",
+      "quantifiers": "The logarithmic function is evaluated at the same fixed order for the two positive endpoints and their convex combination.",
+      "scope_and_credit": "The final sentence of Question One explicitly places the square root on the argument. The paper authors establish the weighted result for orders at least one half in the third part of their first theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order bound includes zero. Equal endpoints and the endpoint weights zero and one yield equality and are excluded from strict comparisons.",
+      "clause": "universal-quantifiers-and-interior-inputs",
+      "conclusion": "The target imposes strict concavity across the positive half-line at each nonnegative real order, with the order fixed during each comparison.",
+      "definitions": "The paper’s definition of log-convexity uses an arithmetic convex combination. Strict log-concavity uses that combination for the logarithm of the positive function.",
+      "dependencies": "The Lean implications impose the eligibility conditions explicitly. Real arithmetic keeps the convex combination of the two positive inputs positive.",
+      "hypotheses": "The order is nonnegative, both endpoints are positive, the endpoints are distinct and the weight is strictly between zero and one.",
+      "nonvacuity": "Order zero, endpoints one and three, and weight one half satisfy the quantified hypotheses. Their convex combination is the positive number two.",
+      "quantifiers": "Four universally quantified real inputs stand for the order, two endpoints and a convex weight. For any fixed order, each qualifying pair and each qualifying weight is compared.",
+      "scope_and_credit": "The paper authors give the order and argument ranges in the last sentence of Question One. The two derivative-ratio subquestions immediately before it have their own ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The midpoint is an allowed special case. Equality at coincident endpoints or at the two excluded extreme weights is consistent with the strict comparison on distinct endpoints and interior weights.",
+      "clause": "strict-jensen-inequality",
+      "conclusion": "The logarithm at the arithmetic combination must strictly exceed the weighted sum of the two endpoint logarithms. Lean writes the same strict comparison with its smaller expression on the left.",
+      "definitions": "The combination assigns the weight to the first endpoint and one minus the weight to the second. The same coefficients multiply the logarithms at the respective endpoints.",
+      "dependencies": "The Lean comparison uses the local logarithmic function and real arithmetic. Its strict direction is the Jensen condition for strict concavity of the logarithm of a positive function.",
+      "hypotheses": "Both endpoints and the combination lie in the positive half-line, where the square-root-weighted Bessel values are positive and their logarithms express log-concavity.",
+      "nonvacuity": "The interior weight one half and positive endpoints one and three produce a comparison between the log value at two and the mean of the two endpoint log values.",
+      "quantifiers": "The displayed comparison applies at every eligible order, endpoint pair and interior weight, including at weights other than one half.",
+      "scope_and_credit": "The fourth inequality of equation six gives the midpoint form in the proven order range. The authors’ question on page twelve asks for strict log-concavity over every nonnegative real order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d33a5579b9de673dcc22d5e439a04b27eb61bc367f4d1c148794f14232b734f",
+  "repository": "lean4human/L4H-20261211-052042-618F-RootWeightedModifiedBesselLogConcavity",
+  "reviewer_operation": "site-review-9TGOXA9Tk-vjZGQfa2Jl88i1EHx-44ABxG2DvhCeNsw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of Question One in Section Five is a self-contained yes-or-no extension of the third part of Theorem One. The frozen README gives its function, positive domain, universal order range, endpoint and weight conditions, strict comparison, defining series and positivity. The Lean target uses the same series, square root and logarithm and expresses the same strict comparison for every allowed input. The preceding sentence concerns distinct derivative-ratio subquestions.",
+  "source_digest": "16d08261231e676f2ab42954c0560789237bcc684cc3923b209b2633140bcbf4",
+  "target_id": "proposition"
+}
