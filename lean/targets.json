@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052042-618F-RootWeightedModifiedBesselLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real order $\\nu\\geq 0$, is the function $f_\\nu(u)=\\sqrt{u}\\,I_\\nu(u)$ strictly log-concave on $(0,\\infty)$? Equivalently, for every such $\\nu$, every pair of distinct positive real numbers $x,y$, and every real $t$ with $0<t<1$, does the following inequality hold?\n\n$$\n\\log f_\\nu\\bigl(t x+(1-t)y\\bigr)>t\\log f_\\nu(x)+(1-t)\\log f_\\nu(y).\n$$",
+          "title": "Strict log-concavity of the square-root-weighted modified Bessel function of the first kind",
+          "value": "The question asks whether strict log-concavity of the square-root-weighted first-kind modified Bessel function extends to every nonnegative real order."
+        },
+        "zh": {
+          "statement": "对每个实数阶数 $\\nu\\geq 0$，函数 $f_\\nu(u)=\\sqrt{u}\\,I_\\nu(u)$ 在 $(0,\\infty)$ 上是否严格对数凹？也就是说，对每个这样的 $\\nu$、任意两个不同的正实数 $x,y$，以及每个满足 $0<t<1$ 的实数 $t$，下列不等式是否成立？\n\n$$\n\\log f_\\nu\\bigl(t x+(1-t)y\\bigr)>t\\log f_\\nu(x)+(1-t)\\log f_\\nu(y).\n$$",
+          "title": "平方根加权的第一类修正贝塞尔函数的严格对数凹性",
+          "value": "此问要求判定第一类修正贝塞尔函数乘以自变量的平方根后，在正半轴上的严格对数凹性能否推广至所有非负实数阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Árpád Baricz",
+          "Saminathan Ponnusamy",
+          "Matti Vuorinen"
+        ],
+        "locator": "Section Five, final sentence of Question One, printed page twelve of the arXiv version. 预印本第五节印刷页码第十二页，问题一的最后一句。",
+        "path": "README.md",
+        "prior_credit": "Árpád Baricz, Saminathan Ponnusamy and Matti Vuorinen posed this question. Part C of their first theorem establishes strict log-concavity for orders at least one half.\nÁrpád Baricz、Saminathan Ponnusamy 和 Matti Vuorinen 提出此问。原文定理一的第三项已证明阶数不小于二分之一时的严格对数凹性。",
+        "revision": "683fd321c2c98f38d39ec722a0da79c1802f1ec6",
+        "sha256": "16d08261231e676f2ab42954c0560789237bcc684cc3923b209b2633140bcbf4"
+      },
+      "state": "preparing",
+      "target_digest": "5c5f846075ab944b59a0f41cddf3d02e7335c8905ce30ba4d22e515e14334c23"
+    }
+  }
 }
