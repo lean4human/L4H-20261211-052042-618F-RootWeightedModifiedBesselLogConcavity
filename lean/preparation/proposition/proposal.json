@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $\\nu\\geq 0$ and $u>0$, the modified Bessel function of the first kind is defined by\n\n$$\nI_\\nu(u)=\\sum_{n=0}^{\\infty}\\frac{(u/2)^{2n+\\nu}}{n!\\,\\Gamma(n+\\nu+1)}.\n$$",
+      "id": "bessel-series",
+      "lean_fragment": "  let besselI (order u : ℝ) : ℝ :=\n    tsum (fun n : ℕ =>\n      Real.rpow (u / 2) (2 * (n : ℝ) + order) /\n        ((Nat.factorial n : ℝ) * Real.Gamma ((n : ℝ) + order + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real order $\\nu\\geq 0$, is the function $f_\\nu(u)=\\sqrt{u}\\,I_\\nu(u)$ strictly log-concave on $(0,\\infty)$?",
+      "id": "square-root-weight-and-positive-logarithm",
+      "lean_fragment": "  let logWeightedBesselI (order u : ℝ) : ℝ :=\n    Real.log (Real.sqrt u * besselI order u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such $\\nu$, every pair of distinct positive real numbers $x,y$, and every real $t$ with $0<t<1$, does the following inequality hold?",
+      "id": "universal-quantifiers-and-interior-inputs",
+      "lean_fragment": "  ∀ (order x y weight : ℝ),\n    0 ≤ order → 0 < x → 0 < y → x ≠ y → 0 < weight → weight < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\log f_\\nu\\bigl(t x+(1-t)y\\bigr)>t\\log f_\\nu(x)+(1-t)\\log f_\\nu(y).\n$$",
+      "id": "strict-jensen-inequality",
+      "lean_fragment": "      weight * logWeightedBesselI order x + (1 - weight) * logWeightedBesselI order y <\n        logWeightedBesselI order (weight * x + (1 - weight) * y)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-683fd321c2c98f38d39ec722a0da79c1802f1ec6",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the Bessel function by its power series and expresses strict log-concavity on the positive half-line through a strict comparison at every interior weighted average of two distinct positive arguments.",
+      "credit": "Árpád Baricz, Saminathan Ponnusamy and Matti Vuorinen pose the question in the final sentence of Question One in Section Five. Their first theorem establishes the partial range beginning at one half, and they cite Watson for the defining series.",
+      "motivation": "The third part of the paper’s first theorem proves that the first-kind modified Bessel function multiplied by the square root of its argument is strictly log-concave at orders at least one half. The authors ask whether the same property holds at every nonnegative real order.",
+      "statement": "For every real order $\\nu\\geq 0$, is the function $f_\\nu(u)=\\sqrt{u}\\,I_\\nu(u)$ strictly log-concave on $(0,\\infty)$? Equivalently, for every such $\\nu$, every pair of distinct positive real numbers $x,y$, and every real $t$ with $0<t<1$, does the following inequality hold?\n\n$$\n\\log f_\\nu\\bigl(t x+(1-t)y\\bigr)>t\\log f_\\nu(x)+(1-t)\\log f_\\nu(y).\n$$",
+      "title": "Strict log-concavity of the square-root-weighted modified Bessel function of the first kind"
+    },
+    "zh": {
+      "contribution": "形式命题采用原文的级数定义。在正半轴上固定任一非负实数阶，要求任意两个不同的正实数在每个内点凸组合处的对数值严格大于对应端点对数值的加权平均。",
+      "credit": "Árpád Baricz、Saminathan Ponnusamy 和 Matti Vuorinen 在第五节问题一的末句提出此问。他们在定理一中证明了阶数至少为二分之一的情形，并引用 Watson 的著作给出定义级数。",
+      "motivation": "原论文定理一的第三项证明，第一类修正贝塞尔函数乘以自变量的平方根后，在阶数至少为二分之一时严格对数凹。作者进一步问这一性质是否对每个非负实数阶都成立。",
+      "statement": "对每个实数阶数 $\\nu\\geq 0$，函数 $f_\\nu(u)=\\sqrt{u}\\,I_\\nu(u)$ 在 $(0,\\infty)$ 上是否严格对数凹？也就是说，对每个这样的 $\\nu$、任意两个不同的正实数 $x,y$，以及每个满足 $0<t<1$ 的实数 $t$，下列不等式是否成立？\n\n$$\n\\log f_\\nu\\bigl(t x+(1-t)y\\bigr)>t\\log f_\\nu(x)+(1-t)\\log f_\\nu(y).\n$$",
+      "title": "平方根加权的第一类修正贝塞尔函数的严格对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052042-618F-RootWeightedModifiedBesselLogConcavity",
+  "review_scope": {
+    "boundary_cases": "Order zero is included. The distinctness and strict weight bounds express strict concavity, with equality at coincident endpoints and at endpoint weights.",
+    "correspondence": {
+      "conclusion": "At the arithmetic convex combination, the logarithm of the weighted Bessel function strictly exceeds the convex combination of its two logarithmic values.",
+      "correspondence": "The frozen target uses the printed series with Mathlib definitions and compares the same weighted logarithm values at the endpoints and their arithmetic combination.",
+      "definitions": "Printed page two supplies the defining infinite series and positivity of the first-kind modified Bessel function. The question’s weight is the square root of the argument.",
+      "hypotheses": "The real order is nonnegative. The two real arguments are distinct and positive, and their real interpolation weight lies strictly between zero and one.",
+      "reviewer": "site-review-9TGOXA9Tk-vjZGQfa2Jl88i1EHx-44ABxG2DvhCeNsw",
+      "scope": "The target corresponds to the final sentence of Question One. The two derivative-ratio ranges in the first sentence concern independently answerable monotonicity questions.",
+      "source_statement": "The final sentence of Question One on printed page twelve directly asks whether the square-root-weighted first-kind modified Bessel function is strictly log-concave over the positive half-line at every nonnegative order."
+    },
+    "dependencies": "The reading uses the log-convexity convention on printed pages one and two, the defining series and positivity in Section Two, and the last sentence of Question One. The Lean target uses Mathlib’s real arithmetic and special functions.",
+    "domains": "The argument lies on the open positive half-line, and the real order ranges from zero upward. The convex combination stays on the same half-line.",
+    "nonvacuity": "Order zero, the two endpoints one and three, and the weight one half satisfy the premises. The defining series is convergent and positive at all these positive arguments.",
+    "preparer": "site-publication-683fd321c2c98f38d39ec722a0da79c1802f1ec6",
+    "reviewer": "site-review-9TGOXA9Tk-vjZGQfa2Jl88i1EHx-44ABxG2DvhCeNsw",
+    "source_sha256": "16d08261231e676f2ab42954c0560789237bcc684cc3923b209b2633140bcbf4",
+    "target_digest": "5c5f846075ab944b59a0f41cddf3d02e7335c8905ce30ba4d22e515e14334c23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Árpád Baricz",
+      "Saminathan Ponnusamy",
+      "Matti Vuorinen"
+    ],
+    "locator": "Section Five, final sentence of Question One, printed page twelve of the arXiv version. 预印本第五节印刷页码第十二页，问题一的最后一句。",
+    "path": "README.md",
+    "prior_credit": "Árpád Baricz, Saminathan Ponnusamy and Matti Vuorinen posed this question. Part C of their first theorem establishes strict log-concavity for orders at least one half.\nÁrpád Baricz、Saminathan Ponnusamy 和 Matti Vuorinen 提出此问。原文定理一的第三项已证明阶数不小于二分之一时的严格对数凹性。",
+    "revision": "683fd321c2c98f38d39ec722a0da79c1802f1ec6",
+    "sha256": "16d08261231e676f2ab42954c0560789237bcc684cc3923b209b2633140bcbf4"
+  },
+  "source_digest": "16d08261231e676f2ab42954c0560789237bcc684cc3923b209b2633140bcbf4",
+  "sources": {
+    "README.md": {
+      "sha256": "16d08261231e676f2ab42954c0560789237bcc684cc3923b209b2633140bcbf4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let besselI (order u : ℝ) : ℝ :=\n    tsum (fun n : ℕ =>\n      Real.rpow (u / 2) (2 * (n : ℝ) + order) /\n        ((Nat.factorial n : ℝ) * Real.Gamma ((n : ℝ) + order + 1)))\n  let logWeightedBesselI (order u : ℝ) : ℝ :=\n    Real.log (Real.sqrt u * besselI order u)\n  ∀ (order x y weight : ℝ),\n    0 ≤ order → 0 < x → 0 < y → x ≠ y → 0 < weight → weight < 1 →\n      weight * logWeightedBesselI order x + (1 - weight) * logWeightedBesselI order y <\n        logWeightedBesselI order (weight * x + (1 - weight) * y)\n",
+    "state": "preparing",
+    "target_digest": "5c5f846075ab944b59a0f41cddf3d02e7335c8905ce30ba4d22e515e14334c23"
+  },
+  "target_id": "proposition"
+}
