@@ -24,6 +24,30 @@
           "value": "此问要求判定第一类修正贝塞尔函数乘以自变量的平方根后，在正半轴上的严格对数凹性能否推广至所有非负实数阶。"
         }
       },
+      "review": {
+        "boundary_cases": "Order zero is included. The distinctness and strict weight bounds express strict concavity, with equality at coincident endpoints and at endpoint weights.",
+        "correspondence": {
+          "conclusion": "At the arithmetic convex combination, the logarithm of the weighted Bessel function strictly exceeds the convex combination of its two logarithmic values.",
+          "correspondence": "The frozen target uses the printed series with Mathlib definitions and compares the same weighted logarithm values at the endpoints and their arithmetic combination.",
+          "definitions": "Printed page two supplies the defining infinite series and positivity of the first-kind modified Bessel function. The question’s weight is the square root of the argument.",
+          "hypotheses": "The real order is nonnegative. The two real arguments are distinct and positive, and their real interpolation weight lies strictly between zero and one.",
+          "reviewer": "site-review-9TGOXA9Tk-vjZGQfa2Jl88i1EHx-44ABxG2DvhCeNsw",
+          "scope": "The target corresponds to the final sentence of Question One. The two derivative-ratio ranges in the first sentence concern independently answerable monotonicity questions.",
+          "source_statement": "The final sentence of Question One on printed page twelve directly asks whether the square-root-weighted first-kind modified Bessel function is strictly log-concave over the positive half-line at every nonnegative order."
+        },
+        "dependencies": "The reading uses the log-convexity convention on printed pages one and two, the defining series and positivity in Section Two, and the last sentence of Question One. The Lean target uses Mathlib’s real arithmetic and special functions.",
+        "domains": "The argument lies on the open positive half-line, and the real order ranges from zero upward. The convex combination stays on the same half-line.",
+        "evidence": {
+          "audit_sha256": "b7c13683022ab1a5e0b234f5569c9377061f44261d839166859df898f1b93701",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3d33a5579b9de673dcc22d5e439a04b27eb61bc367f4d1c148794f14232b734f"
+        },
+        "nonvacuity": "Order zero, the two endpoints one and three, and the weight one half satisfy the premises. The defining series is convergent and positive at all these positive arguments.",
+        "preparer": "site-publication-683fd321c2c98f38d39ec722a0da79c1802f1ec6",
+        "reviewer": "site-review-9TGOXA9Tk-vjZGQfa2Jl88i1EHx-44ABxG2DvhCeNsw",
+        "source_sha256": "16d08261231e676f2ab42954c0560789237bcc684cc3923b209b2633140bcbf4",
+        "target_digest": "5c5f846075ab944b59a0f41cddf3d02e7335c8905ce30ba4d22e515e14334c23"
+      },
       "source": {
         "authors": [
           "Árpád Baricz",
@@ -36,7 +60,7 @@
         "revision": "683fd321c2c98f38d39ec722a0da79c1802f1ec6",
         "sha256": "16d08261231e676f2ab42954c0560789237bcc684cc3923b209b2633140bcbf4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c5f846075ab944b59a0f41cddf3d02e7335c8905ce30ba4d22e515e14334c23"
     }
   }
